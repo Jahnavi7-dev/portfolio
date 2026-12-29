@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs'
  * The site's public address. Share previews (og:image, twitter:image, og:url)
  * need full URLs. Placeholder until the site is deployed: change this one line.
  */
-const SITE_URL = 'https://your-portfolio.vercel.app'
+const SITE_URL = 'https://portfolio-self-alpha-88.vercel.app'
 
 // Fills %SITE_URL% in index.html.
 function siteUrl(): Plugin {

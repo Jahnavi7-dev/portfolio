@@ -2,6 +2,8 @@
 
 A scroll-driven portfolio starring **Jarvis, my robot sidekick**: a little firefly robot who builds himself, shows off my projects and flies with you through every section. Scroll down and the story plays; scroll up and it plays backwards.
 
+**Live:** https://portfolio-self-alpha-88.vercel.app
+
 All the resume text is real HTML on solid panels, there from the start, so recruiters (and screen readers) can read everything without waiting for an animation.
 
 ## The scenes
