@@ -1,0 +1,33 @@
+# dependencies and build output (Vercel rebuilds these)
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# secrets and local settings: never commit these
+.env*
+*.local
+.vercel
+
+# macOS and editor files
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# test, audit and screenshot output
+lighthouse-report*
+*.report.html
+*.report.json
+lh-*.json
+*.trace.json
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+screenshots/
+shots/
+*.log
+
+# Claude Code's local session files
+.claude/

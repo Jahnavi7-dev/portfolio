@@ -1,0 +1,66 @@
+/* ─────────────────────────────────────────────────────────────
+   Jarvis's idle life and the nervous flicker.
+   Only transform and opacity. These sit on wrapper groups, never
+   on a [data-part] group, so they don't fight GSAP poses.
+   ───────────────────────────────────────────────────────────── */
+
+.jarvis .jarvis-blink,
+.jarvis .jarvis-pulse-scale,
+.jarvis .jarvis-pulse-fade {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jarvis[data-idle='on'] .jarvis-blink {
+    animation: jarvis-blink 6s infinite;
+    animation-delay: var(--jarvis-blink-delay, 0s);
+  }
+  .jarvis[data-idle='on'] .jarvis-pulse-scale {
+    animation: jarvis-pulse-scale 3.8s ease-in-out infinite;
+  }
+  .jarvis[data-idle='on'] .jarvis-pulse-fade {
+    animation: jarvis-pulse-fade 3.8s ease-in-out infinite;
+  }
+  .jarvis[data-light='flicker'] .jarvis-flicker {
+    animation: jarvis-flicker 2.3s linear infinite;
+  }
+}
+
+/* With reduced motion the nervous light holds still, just dimmer. */
+@media (prefers-reduced-motion: reduce) {
+  .jarvis[data-light='flicker'] .jarvis-flicker {
+    opacity: 0.6;
+  }
+}
+
+@keyframes jarvis-blink {
+  0%, 92%, 97%, 100% { transform: scaleY(1); }
+  94.5% { transform: scaleY(0.08); }
+}
+
+@keyframes jarvis-pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes jarvis-pulse-fade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes jarvis-flicker {
+  0% { opacity: 1; }
+  6% { opacity: 0.3; }
+  8% { opacity: 0.95; }
+  21% { opacity: 0.85; }
+  23% { opacity: 0.2; }
+  26% { opacity: 1; }
+  50% { opacity: 0.9; }
+  52% { opacity: 0.4; }
+  54% { opacity: 1; }
+  77% { opacity: 0.75; }
+  79% { opacity: 0.15; }
+  80% { opacity: 0.85; }
+  100% { opacity: 1; }
+}

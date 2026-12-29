@@ -1,0 +1,62 @@
+/* Shared scene styles. Only opacity / transform, and only when motion is welcome. */
+
+/*
+  Idle loops (twinkling stars, fireflies, Jarvis's blink and glow) pause while
+  nobody can see them: a scene off screen (Scene.tsx), a sky layer that's
+  transparent or covered (SkyStack.tsx), or the browser tab hidden (App.tsx).
+*/
+[data-offscreen],
+[data-offscreen] *,
+html[data-tab-hidden] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-twinkle {
+    animation: sky-twinkle 3.2s ease-in-out infinite;
+  }
+  .scene-hint-bob {
+    animation: scene-hint-bob 1.6s ease-in-out infinite;
+  }
+  .firefly {
+    animation: firefly-drift var(--ff-time, 7s) ease-in-out infinite;
+    animation-delay: var(--ff-delay, 0s);
+  }
+}
+
+/*
+  The prerendered page (scripts/prerender.mjs) draws Jarvis finished, but each
+  scene starts him somewhere else (in parts, off-screen…). With motion, keep him
+  hidden until the scenes have set their start states (Scene.tsx adds
+  .scenes-ready to <html>), then fade him in.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.scenes-ready) [data-anim='mover'] {
+    opacity: 0;
+  }
+  html.scenes-ready [data-anim='mover'] {
+    transition: opacity 0.4s ease-out;
+  }
+}
+
+/* With reduced motion the fireflies hold still, softly lit. */
+.firefly {
+  opacity: 0.55;
+}
+
+@keyframes sky-twinkle {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes scene-hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes firefly-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  30% { transform: translate(14px, -10px); opacity: 0.9; }
+  55% { transform: translate(4px, -20px); opacity: 0.35; }
+  80% { transform: translate(-10px, -8px); opacity: 0.8; }
+}

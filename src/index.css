@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --color-night: #070b24;
+  --color-night-2: #121a4a;
+  --color-paper: #fffaf0; /* solid text panels */
+  --color-ink: #151a33; /* text on panels */
+  --color-ink-soft: #3d4466;
+  --color-mint: #5ee6b8;
+  --color-mint-dark: #187858; /* 5.2:1 on paper (AA) */
+  --color-glow: #ffc94d;
+  --color-tangerine: #ff8a3d;
+  --color-tangerine-dark: #b34d0b;
+}
+
+/*
+  The skills scene's pinned "giant" layout: wide AND tall enough for all five
+  skill groups to fit on one screen. Keep in step with GIANT_QUERY in
+  src/scenes/giant/GiantScene.tsx.
+*/
+@custom-variant giant {
+  @media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference),
+    (min-width: 768px) and (min-height: 860px) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/*
+  Wide screens: every scene is one full, pinned screen (text panels beside
+  the art) and Jarvis flies from scene to scene. Wide AND tall enough for
+  the longest panel. Keep in step with WIDE_QUERY in src/scenes/Scene.tsx.
+*/
+@custom-variant wide {
+  @media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+html {
+  scroll-padding-top: 4.5rem; /* keeps headings clear of the fixed top bar */
+  background: var(--color-night);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  /* transparent, so the fixed sky behind the page (SkyStack) shows; html keeps the night colour */
+  overflow-x: hidden;
+}
+
+/* Visible, consistent keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-glow);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduced motion: jumps, never smooth scrolling. !important beats the inline
+   value GSAP's ScrollTrigger may leave behind when the setting changes live. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
